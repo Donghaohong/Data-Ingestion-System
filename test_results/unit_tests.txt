@@ -1,0 +1,15 @@
+test_metrics_can_be_aggregated_across_batches (test_collection_metrics.CollectionMetricsTests.test_metrics_can_be_aggregated_across_batches) ... ok
+test_rows_are_reported_as_distinct_outcomes (test_collection_metrics.CollectionMetricsTests.test_rows_are_reported_as_distinct_outcomes) ... ok
+test_notebook_is_valid_and_uses_sample_fallback (test_repository_artifacts.SampleDataTests.test_notebook_is_valid_and_uses_sample_fallback) ... ok
+test_sample_is_balanced_anonymized_and_unique (test_repository_artifacts.SampleDataTests.test_sample_is_balanced_anonymized_and_unique) ... ok
+test_all_foreign_key_targets_are_present (test_repository_artifacts.SchemaContractTests.test_all_foreign_key_targets_are_present) ... ok
+test_app_level_run_counts_are_separate (test_repository_artifacts.SchemaContractTests.test_app_level_run_counts_are_separate) ... ok
+test_optional_source_fields_remain_nullable (test_repository_artifacts.SchemaContractTests.test_optional_source_fields_remain_nullable) ... ok
+test_raw_payload_and_traceability_fields_exist (test_repository_artifacts.SchemaContractTests.test_raw_payload_and_traceability_fields_exist) ... ok
+test_required_tables_are_defined (test_repository_artifacts.SchemaContractTests.test_required_tables_are_defined) ... ok
+test_review_level_uniqueness_is_enforced (test_repository_artifacts.SchemaContractTests.test_review_level_uniqueness_is_enforced) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

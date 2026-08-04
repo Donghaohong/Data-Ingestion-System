@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feedback-ingestion"
+version = "0.1.0"
+description = "Google Play review ingestion and schema design for sentiment analytics."
+requires-python = ">=3.11"
+dependencies = [
+  "google-play-scraper==1.2.7",
+  "langdetect==1.0.9",
+  "matplotlib>=3.8,<4",
+  "pandas>=2.2,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "jupyter>=1.0,<2",
+]
+
+[project.scripts]
+collect-google-play = "feedback_ingestion.google_play:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

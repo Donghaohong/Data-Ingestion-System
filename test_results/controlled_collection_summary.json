@@ -1,0 +1,12 @@
+{
+  "run_key": "google_play_20260726T233308Z",
+  "apps_configured": 10,
+  "apps_successful": 10,
+  "batches_completed": 50,
+  "batches_retried": 0,
+  "rows_fetched": 10000,
+  "duplicate_ids_encountered": 0,
+  "missing_identifiers_excluded": 0,
+  "unique_reviews_retained": 10000,
+  "failed_records": 0
+}

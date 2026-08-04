@@ -1,0 +1,71 @@
+erDiagram
+    APPS ||--o{ INGESTION_RUN_APPS : collected_in
+    INGESTION_RUNS ||--o{ INGESTION_RUN_APPS : contains
+    INGESTION_RUN_APPS ||--o{ RAW_REVIEWS : fetches
+    APPS ||--o{ PROCESSED_REVIEWS : owns
+    INGESTION_RUN_APPS ||--o{ PROCESSED_REVIEWS : first_or_last_sees
+    PROCESSED_REVIEWS o|--o{ RAW_REVIEWS : derived_from
+    PROCESSED_REVIEWS ||--|| REVIEW_QUALITY_INDICATORS : has
+
+    APPS {
+        BIGINT app_id PK
+        TEXT source
+        TEXT source_app_id
+        TEXT app_name
+        TEXT category
+        BOOLEAN is_active
+    }
+
+    INGESTION_RUNS {
+        BIGINT ingestion_run_id PK
+        TEXT run_key UK
+        TEXT source
+        TEXT status
+        JSONB configuration
+        TIMESTAMPTZ started_at
+        TIMESTAMPTZ completed_at
+    }
+
+    INGESTION_RUN_APPS {
+        BIGINT ingestion_run_app_id PK
+        BIGINT ingestion_run_id FK
+        BIGINT app_id FK
+        TEXT storefront
+        TEXT language_code
+        TEXT status
+        INTEGER fetched_count
+        INTEGER inserted_count
+        INTEGER duplicate_count
+        INTEGER failed_count
+    }
+
+    RAW_REVIEWS {
+        BIGINT raw_review_id PK
+        BIGINT ingestion_run_app_id FK
+        BIGINT processed_review_id FK
+        TEXT source_review_id
+        TEXT processing_outcome
+        CHAR payload_hash
+        JSONB raw_payload
+    }
+
+    PROCESSED_REVIEWS {
+        BIGINT processed_review_id PK
+        BIGINT app_id FK
+        TEXT source_review_id
+        TEXT review_text
+        SMALLINT rating
+        TEXT app_version
+        TEXT developer_reply
+        TIMESTAMPTZ review_timestamp
+    }
+
+    REVIEW_QUALITY_INDICATORS {
+        BIGINT processed_review_id PK
+        TEXT indicator_version
+        INTEGER text_length_chars
+        BOOLEAN is_short_review
+        BOOLEAN is_low_signal
+        BOOLEAN is_repeated_text
+        BOOLEAN is_possible_non_english
+    }
