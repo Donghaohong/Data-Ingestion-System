@@ -8,6 +8,7 @@ htmlcov/
 .venv/
 venv/
 .env
+.postgres-test/
 
 # Full datasets and generated runtime output stay local.
 data/raw/

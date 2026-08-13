@@ -1,0 +1,186 @@
+{
+  "server": {
+    "database": "feedback_ingestion_test_controlled",
+    "version": "PostgreSQL 16.15 (Homebrew) on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.6.4.2), 64-bit"
+  },
+  "tables": [
+    "apps",
+    "ingestion_run_apps",
+    "ingestion_runs",
+    "processed_reviews",
+    "raw_reviews",
+    "review_quality_indicators"
+  ],
+  "runs": [
+    {
+      "ingestion_run_id": 1,
+      "run_key": "controlled-run-1",
+      "status": "completed",
+      "started_at": "2026-08-13 12:00:00+00:00",
+      "completed_at": "2026-08-13 17:37:41.775588+00:00",
+      "error_message": null
+    },
+    {
+      "ingestion_run_id": 2,
+      "run_key": "controlled-run-2",
+      "status": "completed",
+      "started_at": "2026-08-13 13:00:00+00:00",
+      "completed_at": "2026-08-13 17:37:41.793127+00:00",
+      "error_message": null
+    },
+    {
+      "ingestion_run_id": 3,
+      "run_key": "controlled-run-3",
+      "status": "completed",
+      "started_at": "2026-08-13 14:00:00+00:00",
+      "completed_at": "2026-08-13 17:37:41.812805+00:00",
+      "error_message": null
+    },
+    {
+      "ingestion_run_id": 4,
+      "run_key": "controlled-run-4",
+      "status": "partial",
+      "started_at": "2026-08-13 15:00:00+00:00",
+      "completed_at": "2026-08-13 17:37:41.832337+00:00",
+      "error_message": "Spotify: ValueError: rating must be between 1 and 5 for review dc07fbcb-3283-412e-9be2-afcefad6de84"
+    }
+  ],
+  "app_runs": [
+    {
+      "run_key": "controlled-run-1",
+      "app_name": "ChatGPT",
+      "status": "completed",
+      "fetched_count": 3,
+      "inserted_count": 3,
+      "existing_review_count": 0,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-1",
+      "app_name": "Spotify",
+      "status": "completed",
+      "fetched_count": 3,
+      "inserted_count": 3,
+      "existing_review_count": 0,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-2",
+      "app_name": "ChatGPT",
+      "status": "completed",
+      "fetched_count": 3,
+      "inserted_count": 0,
+      "existing_review_count": 3,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-2",
+      "app_name": "Spotify",
+      "status": "completed",
+      "fetched_count": 3,
+      "inserted_count": 0,
+      "existing_review_count": 3,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-3",
+      "app_name": "ChatGPT",
+      "status": "completed",
+      "fetched_count": 4,
+      "inserted_count": 0,
+      "existing_review_count": 3,
+      "duplicate_count": 1,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-3",
+      "app_name": "Spotify",
+      "status": "completed",
+      "fetched_count": 3,
+      "inserted_count": 0,
+      "existing_review_count": 3,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-4",
+      "app_name": "ChatGPT",
+      "status": "completed",
+      "fetched_count": 3,
+      "inserted_count": 0,
+      "existing_review_count": 3,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 3,
+      "failed_count": 0
+    },
+    {
+      "run_key": "controlled-run-4",
+      "app_name": "Spotify",
+      "status": "failed",
+      "fetched_count": 3,
+      "inserted_count": 0,
+      "existing_review_count": 0,
+      "duplicate_count": 0,
+      "missing_identifier_count": 0,
+      "unique_retained_count": 0,
+      "failed_count": 3
+    }
+  ],
+  "totals": {
+    "apps": 2,
+    "ingestion_runs": 4,
+    "ingestion_run_apps": 8,
+    "raw_reviews": 25,
+    "processed_reviews": 6,
+    "quality_indicators": 12
+  },
+  "quality_versions": [
+    {
+      "indicator_version": "quality_v1",
+      "assessments": 6
+    },
+    {
+      "indicator_version": "quality_v2",
+      "assessments": 6
+    }
+  ],
+  "raw_outcomes": [
+    {
+      "processing_outcome": "duplicate",
+      "observations": 1
+    },
+    {
+      "processing_outcome": "failed",
+      "observations": 3
+    },
+    {
+      "processing_outcome": "retained",
+      "observations": 21
+    }
+  ],
+  "reconciliation_errors": 0,
+  "orphan_counts": {
+    "run_app_without_run": 0,
+    "raw_without_run_app": 0,
+    "raw_without_processed": 0,
+    "processed_without_app": 0,
+    "quality_without_processed": 0
+  }
+}

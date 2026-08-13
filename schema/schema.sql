@@ -149,7 +149,7 @@ CREATE TABLE raw_reviews (
 );
 
 CREATE TABLE review_quality_indicators (
-    processed_review_id BIGINT PRIMARY KEY
+    processed_review_id BIGINT NOT NULL
         REFERENCES processed_reviews (processed_review_id) ON DELETE CASCADE,
     indicator_version TEXT NOT NULL,
     normalized_text_hash CHAR(64),
@@ -164,6 +164,8 @@ CREATE TABLE review_quality_indicators (
     is_missing_app_version BOOLEAN NOT NULL DEFAULT FALSE,
     has_developer_reply BOOLEAN NOT NULL DEFAULT FALSE,
     evaluated_at TIMESTAMPTZ NOT NULL,
+    CONSTRAINT pk_review_quality_indicators
+        PRIMARY KEY (processed_review_id, indicator_version),
     CONSTRAINT ck_quality_lengths
         CHECK (
             text_length_chars >= 0

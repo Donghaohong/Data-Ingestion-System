@@ -12,6 +12,7 @@ dependencies = [
   "langdetect==1.0.9",
   "matplotlib>=3.8,<4",
   "pandas>=2.2,<3",
+  "psycopg[binary]>=3.2,<4",
 ]
 
 [project.optional-dependencies]
@@ -21,6 +22,7 @@ dev = [
 
 [project.scripts]
 collect-google-play = "feedback_ingestion.google_play:main"
+ingest-controlled-sample = "feedback_ingestion.controlled_postgres:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

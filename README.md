@@ -5,9 +5,9 @@ sentiment analytics. Google Play is the initial source selected after comparing
 Amazon, Steam, Google Play, and the Apple App Store for accessibility, metadata,
 volume, and recurring-ingestion feasibility.
 
-The current milestone includes the controlled Google Play collection, EDA, and
-database schema design. Database integration intentionally begins only after
-the schema is reviewed.
+The current milestone includes the controlled Google Play collection, EDA,
+database schema design, and a controlled PostgreSQL integration using a fixed
+two-App sample.
 
 ## Controlled Collection
 
@@ -49,6 +49,7 @@ Review:
 - [Schema design](docs/schema_design.md)
 - [SQL table definitions](schema/schema.sql)
 - [Data dictionary](docs/data_dictionary.md)
+- [Controlled PostgreSQL integration](docs/postgres_integration.md)
 
 ## Repository Layout
 
@@ -115,8 +116,7 @@ python scripts/build_sample_data.py
 
 ## Verification
 
-The test suite uses Python's standard library and does not require a live source
-or database:
+The repository-contract tests do not require a live source or database:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
@@ -126,7 +126,27 @@ It verifies collection-accounting behavior, sample-data privacy and uniqueness,
 notebook structure, required schema tables, foreign keys, raw payload storage,
 review-level uniqueness, per-App counters, and nullable source fields.
 
+## Controlled PostgreSQL Integration
+
+The integration loads six fixed, anonymized reviews from ChatGPT and Spotify.
+It validates clean schema creation, first load, exact replay, canonical field
+refresh, versioned quality indicators, raw-history retention, count
+reconciliation, foreign-key integrity, and per-App transaction isolation.
+
+Run it only against a dedicated test database whose name starts with
+`feedback_ingestion_test`:
+
+```bash
+createdb feedback_ingestion_test_controlled
+export TEST_DATABASE_URL="postgresql://localhost/feedback_ingestion_test_controlled"
+PYTHONPATH=src python -m unittest tests.test_postgres_integration -v
+```
+
+See the [commands and test results](docs/postgres_integration.md) for the full
+controlled workflow.
+
 ## Current Boundary
 
-No database connection or write path is implemented in this milestone. The
-schema is the proposed storage contract for review before database integration.
+The PostgreSQL path is connected only to the committed fixed sample. The live
+Google Play collector remains separate until this controlled integration is
+reviewed.

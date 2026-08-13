@@ -5,7 +5,7 @@ erDiagram
     APPS ||--o{ PROCESSED_REVIEWS : owns
     INGESTION_RUN_APPS ||--o{ PROCESSED_REVIEWS : first_or_last_sees
     PROCESSED_REVIEWS o|--o{ RAW_REVIEWS : derived_from
-    PROCESSED_REVIEWS ||--|| REVIEW_QUALITY_INDICATORS : has
+    PROCESSED_REVIEWS ||--o{ REVIEW_QUALITY_INDICATORS : assessed_by
 
     APPS {
         BIGINT app_id PK
@@ -62,7 +62,7 @@ erDiagram
 
     REVIEW_QUALITY_INDICATORS {
         BIGINT processed_review_id PK
-        TEXT indicator_version
+        TEXT indicator_version PK
         INTEGER text_length_chars
         BOOLEAN is_short_review
         BOOLEAN is_low_signal

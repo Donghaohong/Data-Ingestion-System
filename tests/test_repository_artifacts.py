@@ -45,6 +45,13 @@ class SampleDataTests(unittest.TestCase):
         self.assertIn("google_play_reviews_sample.csv", source)
         self.assertIn("duplicate_review_id_rows", source)
 
+    def test_controlled_postgres_sample_contains_two_apps(self) -> None:
+        sample_path = ROOT / "data" / "sample" / "postgres_controlled_sample.csv"
+        with sample_path.open("r", encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        counts = Counter(row["app_name"] for row in rows)
+        self.assertEqual(counts, {"ChatGPT": 3, "Spotify": 3})
+
 
 class SchemaContractTests(unittest.TestCase):
     @classmethod
@@ -69,6 +76,12 @@ class SchemaContractTests(unittest.TestCase):
     def test_review_level_uniqueness_is_enforced(self) -> None:
         self.assertIn(
             "unique (app_id, source_review_id)",
+            self.compact_schema,
+        )
+
+    def test_quality_assessments_are_versioned(self) -> None:
+        self.assertIn(
+            "primary key (processed_review_id, indicator_version)",
             self.compact_schema,
         )
 

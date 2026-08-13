@@ -13,7 +13,7 @@ erDiagram
     APPS ||--o{ PROCESSED_REVIEWS : owns
     INGESTION_RUN_APPS ||--o{ PROCESSED_REVIEWS : first_or_last_sees
     PROCESSED_REVIEWS o|--o{ RAW_REVIEWS : derived_from
-    PROCESSED_REVIEWS ||--|| REVIEW_QUALITY_INDICATORS : has
+    PROCESSED_REVIEWS ||--o{ REVIEW_QUALITY_INDICATORS : assessed_by
 
     APPS {
         bigint app_id PK
@@ -70,7 +70,7 @@ erDiagram
 
     REVIEW_QUALITY_INDICATORS {
         bigint processed_review_id PK
-        text indicator_version
+        text indicator_version PK
         integer text_length_chars
         boolean is_short_review
         boolean is_low_signal

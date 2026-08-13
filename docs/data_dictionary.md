@@ -116,8 +116,8 @@ Primary key: `processed_review_id`. Foreign keys: `app_id`,
 
 | Field | Type | Required | Description |
 |---|---|---:|---|
-| `processed_review_id` | `BIGINT` | Yes | Primary and foreign key to the canonical review. |
-| `indicator_version` | `TEXT` | Yes | Version of the quality-rule implementation. |
+| `processed_review_id` | `BIGINT` | Yes | Foreign key to the canonical review and part of the composite primary key. |
+| `indicator_version` | `TEXT` | Yes | Quality-rule version and part of the composite primary key. |
 | `normalized_text_hash` | `CHAR(64)` | No | Hash used to identify exact normalized-text repetition. |
 | `text_length_chars` | `INTEGER` | Yes | Review length in characters. |
 | `text_length_words` | `INTEGER` | Yes | Review length in words. |
@@ -131,5 +131,6 @@ Primary key: `processed_review_id`. Foreign keys: `app_id`,
 | `has_developer_reply` | `BOOLEAN` | Yes | Whether developer reply text is present. |
 | `evaluated_at` | `TIMESTAMPTZ` | Yes | Time the indicators were calculated. |
 
-Primary key and foreign key: `processed_review_id`. The one-to-one key ensures
-one current indicator set per canonical review.
+Composite primary key: `(processed_review_id, indicator_version)`. Foreign key:
+`processed_review_id`. This preserves one reproducible assessment per review
+and rule version while allowing later versions to coexist.
